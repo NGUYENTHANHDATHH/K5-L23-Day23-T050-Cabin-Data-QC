@@ -9,7 +9,7 @@
 | MSSV        | Họ và tên        | Vai trò                            | Người kiểm chéo |
 | ----------- | ---------------- | ---------------------------------- | --------------- |
 |2A202604061  | Đỗ Anh Hoàng     | Người 1 — Hồ sơ                    | Người 2         |
-|             |                  | Người 2 — DMS sự kiện/EAR          | Người 3         |
+| 2A202603309 | Nguyễn Hải Nam   | Người 2 — DMS sự kiện/EAR          | Người 3         |
 |             |                  | Người 3 — Điểm mặt                 | Người 4         |
 |             |                  | Người 4 — OMS/Pose                 | Người 1         |
 | 2A202603258 | Nguyễn Thành Đạt | Người 5 — Tích hợp và báo cáo nhóm | Người 2         |
@@ -28,13 +28,13 @@
 
 ### Người 2 — DMS sự kiện/EAR (TODO-3, TODO-4)
 
-- [ ] Tạo `src/qc_dms.py`; chỉ sửa module này, không sửa `src/kiem_cabin.py`.
-- [ ] Đối chiếu hai chiều giữa sự kiện trong `events.csv` và nhãn frame; kiểm giá trị không hợp lệ, sự kiện thiếu và chồng lấn.
-- [ ] Tính EAR theo từng clip và đối chiếu với nhãn mắt; không dùng một ngưỡng chung cho mọi clip.
-- [ ] Trả cờ theo đúng cấu trúc thống nhất ở phần “Quy ước bàn giao”.
-- [ ] Tạo `ket-qua/issues_dms.csv`, ghi clip/frame hoặc khoảng frame, bằng chứng, quyết định và việc cần làm.
-- [ ] Gửi người 5 hướng dẫn gọi module và danh sách các quy tắc đã xử lý.
-- [ ] Viết 1 ca sai và 1 ca đúng cho phần DMS để nhóm đưa vào `ket-qua/prompt_ai.md`.
+- [x] Tạo `src/qc_dms.py`; chỉ sửa module này, không sửa `src/kiem_cabin.py`.
+- [x] Đối chiếu hai chiều giữa sự kiện trong `events.csv` và nhãn frame; kiểm giá trị không hợp lệ, sự kiện thiếu và chồng lấn.
+- [x] Tính EAR theo từng clip và đối chiếu với nhãn mắt; không dùng một ngưỡng chung cho mọi clip.
+- [x] Trả cờ theo đúng cấu trúc thống nhất ở phần “Quy ước bàn giao”.
+- [x] Tạo `ket-qua/issues_dms.csv`, ghi clip/frame hoặc khoảng frame, bằng chứng, quyết định và việc cần làm.
+- [x] Gửi người 5 hướng dẫn gọi module và danh sách các quy tắc đã xử lý.
+- [x] Viết 1 ca sai và 1 ca đúng cho phần DMS để nhóm đưa vào `ket-qua/prompt_ai.md`.
 
 ### Người 3 — Điểm mặt (TODO-5)
 
@@ -80,7 +80,7 @@
 | Phần việc                | Người phụ trách | Bằng chứng/bàn giao                                 | Trạng thái |
 | ------------------------ | --------------- | --------------------------------------------------- | ---------- |
 | Hồ sơ: TODO-1, TODO-2    | Người 1         | `src/qc_hoso.py`, `ket-qua/issues_hoso.csv`         | Chưa làm   |
-| DMS: TODO-3, TODO-4      | Người 2         | `src/qc_dms.py`, `ket-qua/issues_dms.csv`           | Chưa làm   |
+| DMS: TODO-3, TODO-4      | Người 2         | `src/qc_dms.py`, `ket-qua/issues_dms.csv`           | Đã bàn giao |
 | Điểm mặt: TODO-5         | Người 3         | `src/qc_face.py`, `ket-qua/issues_face.csv`         | Chưa làm   |
 | OMS/Pose: TODO-6, TODO-7 | Người 4         | `src/qc_oms_pose.py`, `ket-qua/issues_oms_pose.csv` | Chưa làm   |
 | Tích hợp, report, Ô 4    | Người 5         | report CSV, issue list, prompt AI, group report     | Chưa làm   |

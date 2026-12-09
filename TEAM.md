@@ -8,7 +8,7 @@
 
 | MSSV        | Họ và tên        | Vai trò                            | Người kiểm chéo |
 | ----------- | ---------------- | ---------------------------------- | --------------- |
-|             |                  | Người 1 — Hồ sơ                    | Người 2         |
+|2A202604061  | Đỗ Anh Hoàng     | Người 1 — Hồ sơ                    | Người 2         |
 |             |                  | Người 2 — DMS sự kiện/EAR          | Người 3         |
 |             |                  | Người 3 — Điểm mặt                 | Người 4         |
 |             |                  | Người 4 — OMS/Pose                 | Người 1         |

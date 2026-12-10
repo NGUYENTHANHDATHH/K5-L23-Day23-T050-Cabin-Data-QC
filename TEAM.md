@@ -11,7 +11,7 @@
 |2A202604061  | Đỗ Anh Hoàng     | Người 1 — Hồ sơ                    | Người 2         |
 | 2A202603309 | Nguyễn Hải Nam   | Người 2 — DMS sự kiện/EAR          | Người 3         |
 |             |                  | Người 3 — Điểm mặt                 | Người 4         |
-|             |                  | Người 4 — OMS/Pose                 | Người 1         |
+| 2A202604034 | Đỗ Thị Kim Oanh  | Người 4 — OMS/Pose                 | Người 1         |
 | 2A202603258 | Nguyễn Thành Đạt | Người 5 — Tích hợp và báo cáo nhóm | Người 2         |
 
 ## TODO theo người
@@ -47,14 +47,14 @@
 
 ### Người 4 — OMS/Pose (TODO-6, TODO-7)
 
-- [ ] Tạo `src/qc_oms_pose.py`; chỉ sửa module này, không sửa `src/kiem_cabin.py`.
-- [ ] Kiểm mặt nạ seatbelt: thiếu, che tay hoặc trùng; dùng ảnh để xác nhận các cờ.
-- [ ] Kiểm pose: thiếu pose, thiếu scope, trạng thái occluded/outside và trái/phải theo ảnh.
-- [ ] Không coi `can_review=true` ở box trẻ là lỗi tự động; dùng sơ đồ ghế của chính lô để kiểm vị trí.
-- [ ] Trả cờ theo đúng cấu trúc thống nhất ở phần “Quy ước bàn giao”.
-- [ ] Tạo `ket-qua/issues_oms_pose.csv`; xác nhận và ghi đầy đủ mọi cờ OMS mức `cao` do checker phát hiện.
-- [ ] Gửi người 5 hướng dẫn gọi module và danh sách các quy tắc đã xử lý.
-- [ ] Viết 1 ca sai và 1 ca đúng cho phần OMS/Pose để nhóm đưa vào `ket-qua/prompt_ai.md`.
+- [x] Tạo `src/qc_oms_pose.py`; chỉ sửa module này, không sửa `src/kiem_cabin.py`.
+- [x] Kiểm mặt nạ seatbelt: thiếu, che tay hoặc trùng; dùng ảnh để xác nhận các cờ.
+- [x] Kiểm pose: thiếu pose, thiếu scope, trạng thái occluded/outside và trái/phải theo ảnh.
+- [x] Không coi `can_review=true` ở box trẻ là lỗi tự động; dùng sơ đồ ghế của chính lô để kiểm vị trí.
+- [x] Trả cờ theo đúng cấu trúc thống nhất ở phần “Quy ước bàn giao”.
+- [x] Tạo `ket-qua/issues_oms_pose.csv`; xác nhận và ghi đầy đủ mọi cờ OMS mức `cao` do checker phát hiện.
+- [x] Gửi người 5 hướng dẫn gọi module và danh sách các quy tắc đã xử lý.
+- [x] Viết 1 ca sai và 1 ca đúng cho phần OMS/Pose để nhóm đưa vào `ket-qua/prompt_ai.md`.
 
 ### Người 5 — Ghép, chạy lô và báo cáo nhóm
 
@@ -82,5 +82,5 @@
 | Hồ sơ: TODO-1, TODO-2    | Người 1         | `src/qc_hoso.py`, `ket-qua/issues_hoso.csv`         | Chưa làm   |
 | DMS: TODO-3, TODO-4      | Người 2         | `src/qc_dms.py`, `ket-qua/issues_dms.csv`           | Đã bàn giao |
 | Điểm mặt: TODO-5         | Người 3         | `src/qc_face.py`, `ket-qua/issues_face.csv`         | Chưa làm   |
-| OMS/Pose: TODO-6, TODO-7 | Người 4         | `src/qc_oms_pose.py`, `ket-qua/issues_oms_pose.csv` | Chưa làm   |
+| OMS/Pose: TODO-6, TODO-7 | Người 4         | `src/qc_oms_pose.py`, `ket-qua/issues_oms_pose.csv` | Đã bàn giao |
 | Tích hợp, report, Ô 4    | Người 5         | report CSV, issue list, prompt AI, group report     | Chưa làm   |

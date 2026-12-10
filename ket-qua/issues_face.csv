@@ -1,0 +1,5 @@
+ma_issue,phan,doi_tuong,vi_tri,anh_cat_hoac_toa_do,bai_phien_ban_dieu_khoan,quyet_dinh,viec_can_lam,nguoi_xu_ly,quy_tac_script,ghi_chu
+F-001,dms,cab_1002,30-60,frame=30,"Bài 3 · Day 23 · Facial Landmark 50",loi_that,sửa thứ tự trái/phải của các điểm mặt,Người 3,dao_trai_phai,"Ảnh xác nhận điểm xanh ...trai nằm bên phải ảnh và điểm đỏ ...phai nằm bên trái ảnh"
+F-002,dms,cab_1005,200-209,frame=200,"Bài 3 · Day 23 · Facial Landmark 50",loi_that,sửa point_id bị trùng,Người 3,trung_point_id,"point_id=20 xuất hiện nhiều lần trong cùng group"
+F-003,dms,cab_1006,20-80,frame=20,"Bài 3 · Day 23 · Facial Landmark 50",loi_that,bổ sung skeleton longmayphai,Người 3,thieu_skeleton,"Thiếu hoàn toàn skeleton longmayphai"
+F-004,dms,cab_1006,220-230,frame=220,"Bài 3 · Day 23 · Facial Landmark 50",loi_that,sửa trạng thái occluded/outside của point_id=27,Người 3,occ_va_out,"point_id=27 đồng thời có occluded=1 và outside=1"

@@ -26,6 +26,10 @@ from collections import Counter, defaultdict
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
                          doc_csv, ear_mat, mar, runs, doc_coco)
+from qc_hoso import kiem_tra as kiem_tra_hoso
+from qc_dms import kiem_tra as kiem_tra_dms
+from qc_face import kiem_tra as kiem_tra_face
+from qc_oms_pose import kiem_tra as kiem_tra_oms_pose
 
 FLAGS = []
 def flag(phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet):
@@ -231,11 +235,14 @@ def main():
     ap.add_argument("lo"); ap.add_argument("--out", default="report.csv")
     a = ap.parse_args()
     L = nap_lo(a.lo)
-    for fn in (hoso_danh_tinh_co_ban, hoso_thieu_phieu_co_ban, dms_bang_su_kien, oms_bai1_co_ban,
-               todo1_hoso_phieu, todo2_hoso_chia_tap_ma_tran, todo3_dms_su_kien_vs_frame, todo4_dms_ear,
-               todo5_bai3_cau_truc, todo6_bai2_mat_na, todo7_bai4_pose,
+    # Giữ checker nền; thay các TODO thành viên bằng module đã bàn giao.
+    # Không gọi hoso_thieu_phieu_co_ban vì nó gắn cờ nhầm dữ liệu synthetic.
+    for fn in (hoso_danh_tinh_co_ban, dms_bang_su_kien, oms_bai1_co_ban,
                tuychon_danh_tinh_nang_cao, tuychon_dms_mar_kich_ban, tuychon_oms_nang_cao, tuychon_bai3_vi_tri):
         fn(L)
+    for checker in (kiem_tra_hoso, kiem_tra_dms, kiem_tra_face, kiem_tra_oms_pose):
+        for result in checker(L):
+            flag(**result)
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["phan", "doi_tuong", "vi_tri", "quy_tac", "muc", "bai", "chi_tiet"])
         w.writeheader(); w.writerows(FLAGS)

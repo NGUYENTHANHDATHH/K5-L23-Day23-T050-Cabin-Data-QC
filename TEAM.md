@@ -1,4 +1,4 @@
-# Nhóm Day 23 · Cabin Data QC
+﻿# Nhóm Day 23 · Cabin Data QC
 
 - Tên nhóm: T050
 - Level/lớp: L2B
@@ -61,7 +61,7 @@
 - [x] Thống nhất cấu trúc hàm và cờ với người 1–4; không sửa module thành viên.
 - [x] Cập nhật `src/kiem_cabin.py` để gọi bốn module đã bàn giao.
 - [x] Giữ checker cơ bản, tích hợp TODO-1 đến TODO-7 và chạy theo hướng dẫn repo.
-- [x] Ghép các tệp issue riêng thành `ket-qua/issue_list.csv`; đủ trường, bằng chứng và 49 issue đã xác nhận.
+- [x] Ghép các tệp issue riêng thành `ket-qua/issue_list.csv`; đủ trường, bằng chứng và 54 issue đã xác nhận.
 - [x] Ghép prompt và 5 ca sai/5 ca đúng vào `ket-qua/prompt_ai.md`.
 - [x] Chạy `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv` sau khi nhận đủ module.
 - [x] Điền Ô 4 trong `report/team/group_report.md`, nêu kết quả máy quét, giới hạn kiểm tay, phần có thể lọt và quyết định kèm mã issue.

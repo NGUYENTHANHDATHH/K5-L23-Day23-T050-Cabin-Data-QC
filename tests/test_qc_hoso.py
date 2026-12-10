@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 import unittest
 from pathlib import Path
 
@@ -69,6 +69,17 @@ class ChiaTapMaTranTest(unittest.TestCase):
         self.assertEqual(qc_hoso.kiem_tra_ma_tran(lo(M, nguoi=nguoi, muc=1)), [])
 
 
+class DanhTinhTest(unittest.TestCase):
+    def test_sai_va_dung(self):
+        sai = [mf("tran.thi.binh_x.mp4", "P1", "C1"), mf("a", "P1", "C1", ghi_chu="bãi 21.0131, 105.7768"),
+               mf("b", "P1", "C1", ghi_chu="xe 30A-512.34")]
+        dung = [mf("cab_1.mp4", "P1", "C1", ghi_chu="GPS tắt khi thu"), mf("cab_2.mp4", "P1", "C1"),
+                mf("Nguyen_Van_An.mp4", "P1", "C1")]  # ca cuối đã thuộc checker cơ bản
+        self.assertEqual(rules(lo(sai), qc_hoso.kiem_tra_danh_tinh_nang_cao),
+                         ["danh_tinh_ten_nang_cao", "danh_tinh_gps_nang_cao", "danh_tinh_bien_so"])
+        self.assertEqual(qc_hoso.kiem_tra_danh_tinh_nang_cao(lo(dung)), [])
+
+
 class LoThatTest(unittest.TestCase):
     def test_lo_luyen_khop_dap_an(self):
         from kiem_cabin import nap_lo
@@ -82,7 +93,8 @@ class LoThatTest(unittest.TestCase):
         from collections import Counter
         d = Counter(c["quy_tac"] for c in qc_hoso.kiem_tra(nap_lo(str(ROOT / "lo" / "CAB-B01"))))
         self.assertEqual(d, {"phieu_khong_hop_le": 14, "phieu_sai_nguoi": 1, "thieu_phieu": 2,
-                             "synth_trong_test": 3, "ro_ri_nguoi": 1, "o_thieu": 3})
+                             "synth_trong_test": 3, "ro_ri_nguoi": 1, "o_thieu": 3,
+                             "danh_tinh_ten_nang_cao": 1, "danh_tinh_gps_nang_cao": 1, "danh_tinh_bien_so": 1})
 
 
 if __name__ == "__main__":

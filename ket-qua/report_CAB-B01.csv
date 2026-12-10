@@ -31,6 +31,9 @@ hoso,P002,split,ro_ri_nguoi,cao,Ô 3,P002 có 1 clip train và 5 clip test (test
 hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,ô khau_trang × dem_ir: 7 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,ô khau_trang × nang_gat: 0 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,ô khau_trang × ham: 8 clip thật < mục tiêu 10
+hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"toạ độ không có chữ GPS: bãi thử 21.0131, 105.7768"
+hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên người thật dạng chữ thường trong tên file: tran.thi.binh_dms03.mp4
+hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,"biển số xe trong ghi chú: xe 30A-512.34, cửa trái"
 dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,yawn dòng 3 (286-348) chỉ có 3/63 frame mouth=yawn
 dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,mouth=yawn liên tục 63 frame (226-288) thiếu sự kiện yawn phủ >= 50%
 dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,eye=closed liên tục 48 frame (230-277) thiếu sự kiện eyes_closed phủ >= 50%

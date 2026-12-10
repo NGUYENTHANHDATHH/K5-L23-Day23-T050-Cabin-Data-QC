@@ -1,4 +1,4 @@
-"""qc_hoso.py — Người 1: QC hồ sơ (TODO-1 kiểm phiếu đồng ý, TODO-2 chia tập + ma trận phủ).
+﻿"""qc_hoso.py — Người 1: QC hồ sơ (TODO-1 kiểm phiếu đồng ý, TODO-2 chia tập + ma trận phủ).
 
 Gọi:    from qc_hoso import kiem_tra
         co = kiem_tra(L)      # L = nap_lo(lo) của kiem_cabin.py; trả về list dict
@@ -7,6 +7,7 @@ Mỗi dict có đúng 7 trường: phan, doi_tuong, vi_tri, quy_tac, muc, bai, c
 Chạy riêng:  python src/qc_hoso.py lo/CAB-B01
 """
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 
@@ -104,10 +105,30 @@ def kiem_tra_ma_tran(L):
     return out
 
 
-def kiem_tra(L):
-    """Điểm vào duy nhất cho người 5: trả list cờ hồ sơ (TODO-1 + TODO-2)."""
-    return kiem_tra_phieu(L) + kiem_tra_chia_tap(L) + kiem_tra_ma_tran(L)
+_TEN_CO_BAN = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+")
+_TEN_NANG_CAO = re.compile(r"(?<![A-Za-z0-9])[a-z]+(?:\.[a-z]+){1,3}_")   # tran.thi.binh_...
+_TOA_DO = re.compile(r"-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}")
+_BIEN_SO = re.compile(r"\b\d{2}[A-Z]{1,2}-\d{3}\.\d{2}\b")
 
+
+def kiem_tra_danh_tinh_nang_cao(L):
+    """Danh tính nâng cao mà checker cơ bản (Ho_Ten | chữ GPS) bỏ sót: tên chữ thường kiểu
+    'tran.thi.binh_', toạ độ không có chữ GPS, biển số 30A-512.34. 'GPS tắt' không có toạ độ -> không cờ."""
+    out = []
+    for r in L["manifest"]:
+        f, gc = r["file"], r.get("ghi_chu") or ""
+        if not _TEN_CO_BAN.search(f + " " + gc) and _TEN_NANG_CAO.search(f):
+            out.append(_co(f, "file", "danh_tinh_ten_nang_cao", "cao", "Ô 2", f"tên người thật dạng chữ thường trong tên file: {f}"))
+        if _TOA_DO.search(gc) and not re.search(r"gps", gc, re.I):
+            out.append(_co(f, "ghi_chu", "danh_tinh_gps_nang_cao", "cao", "Ô 2", f"toạ độ không có chữ GPS: {gc}"))
+        if _BIEN_SO.search(f + " " + gc):
+            out.append(_co(f, "ghi_chu", "danh_tinh_bien_so", "cao", "Ô 2", f"biển số xe trong ghi chú: {gc}"))
+    return out
+
+
+def kiem_tra(L):
+    """Điểm vào duy nhất cho người 5: trả list cờ hồ sơ (TODO-1 + TODO-2 + danh tính nâng cao)."""
+    return kiem_tra_phieu(L) + kiem_tra_chia_tap(L) + kiem_tra_ma_tran(L) + kiem_tra_danh_tinh_nang_cao(L)
 
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
